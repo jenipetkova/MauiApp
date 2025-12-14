@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.GoalDetails"
+             Title="Details"
+             BackgroundColor="#F5F5F5">
+
+    <Grid>
+        <ScrollView x:Name="MainContent">
+            <Grid RowDefinitions="Auto, *" Padding="0,0,0,20">
+
+                <Grid Grid.Row="0" BackgroundColor="#EFAA27" Padding="25,20,25,25" ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                        <Label Text="{Binding Description, TargetNullValue='New Goal'}" 
+                               FontSize="22" FontAttributes="Bold" TextColor="Black"/>
+                        <Label Text="Define your target" 
+                               FontSize="14" TextColor="#333333" Opacity="0.8"/>
+                    </VerticalStackLayout>
+
+                    <Button Grid.Column="1" Text="🏠" FontSize="24" BackgroundColor="White" TextColor="#EFAA27"
+                            CornerRadius="25" HeightRequest="50" WidthRequest="50" Padding="0"
+                            VerticalOptions="Center" Clicked="OnHomeClicked">
+                        <Button.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                        </Button.Shadow>
+                    </Button>
+                </Grid>
+
+                <VerticalStackLayout Grid.Row="1" Spacing="15" Padding="20" Margin="0,-15,0,0">
+
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.1"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="Goal Name" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                            <Entry Text="{Binding Description}" Placeholder="e.g. Run 5km" TextColor="#333333"/>
+                            <BoxView HeightRequest="1" Color="#EEEEEE"/>
+                            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="Quantity" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                                    <Entry Text="{Binding Quantity}" Keyboard="Numeric" Placeholder="0" TextColor="#333333"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="Unit" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                                    <Entry Text="{Binding Measure}" Placeholder="km, min, etc." TextColor="#333333"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.1"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="How Often?" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                            <Border Stroke="#DDDDDD" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10,0">
+                                <Picker x:Name="TypePicker" SelectedIndexChanged="OnPickerSelectedIndexChanged" Title="Select Frequency" TextColor="#333333">
+                                    <Picker.Items>
+                                        <x:String>Ежедневно</x:String>
+                                        <x:String>Седмично</x:String>
+                                        <x:String>Месечно</x:String>
+                                        <x:String>Дата</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Border>
+                            <VerticalStackLayout x:Name="DateSection" IsVisible="False">
+                                <Label x:Name="DateLabel" Text="Due Date" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                                <DatePicker x:Name="DatePicker" Date="{Binding DueDate}" TextColor="#333333" MinimumDate="01/01/2023"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="20">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.1"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Insights (API)" TextColor="Gray" FontSize="12" FontAttributes="Bold"/>
+                            <Label x:Name="APIResult" Text="Loading..." TextColor="#EFAA27" FontAttributes="Italic"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Button Text="Save Goal" Clicked="OnSaveClicked" BackgroundColor="#EFAA27" TextColor="Black" FontAttributes="Bold" CornerRadius="10" HeightRequest="50"/>
+
+                    <Button x:Name="checkButton" Text="Complete Goal (+10 pts)" Clicked="OnCheckClicked" 
+                            BackgroundColor="#4CAF50" TextColor="White" FontAttributes="Bold" CornerRadius="10" 
+                            HeightRequest="50" IsVisible="False"/>
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <Grid x:Name="CelebrationOverlay" IsVisible="False" BackgroundColor="#EEFFFFFF" HorizontalOptions="Fill" VerticalOptions="Fill">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <Image Source="penguin.gif" HeightRequest="250" WidthRequest="250" IsAnimationPlaying="True"/>
+                <Label Text="GREAT JOB!" FontSize="30" FontAttributes="Bold" TextColor="#EFAA27" HorizontalTextAlignment="Center"/>
+                <Label Text="+10 Points" FontSize="20" TextColor="#4CAF50" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.ToDOGoal"
+             Title="Today's Tasks"
+             BackgroundColor="#F5F5F5">
+
+    <Grid>
+        <Grid RowDefinitions="Auto, *" x:Name="MainContent">
+            <Grid Grid.Row="0" BackgroundColor="#EFAA27" Padding="25,30,25,25" ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                    <Label Text="Днес е хубав ден да..." FontSize="22" FontAttributes="Bold" TextColor="Black"/>
+                    <Label Text="Вашите активни задачи за днес" FontSize="14" TextColor="#333333" Opacity="0.8"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="🏠" FontSize="24" BackgroundColor="White" TextColor="#EFAA27"
+                        CornerRadius="25" HeightRequest="50" WidthRequest="50" Padding="0"
+                        VerticalOptions="Center" Clicked="OnHomeClicked">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.2"/>
+                    </Button.Shadow>
+                </Button>
+            </Grid>
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding FilteredGoals}" SelectionMode="None" Margin="0,15,0,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                        <Label Text="Всичко е изпълнено!" TextColor="Gray" FontSize="18" FontAttributes="Bold"/>
+                        <Label Text="Няма задачи за момента." TextColor="Gray" FontSize="12"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="20,0">
+                            <Border StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="15" HeightRequest="90">
+                                <Border.Shadow>
+                                    <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                                </Border.Shadow>
+                                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="15">
+                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 10" BackgroundColor="#FAFAFA" HeightRequest="60" WidthRequest="60" VerticalOptions="Center">
+                                        <Image Source="{Binding CurrentImage}" Aspect="AspectFit" HeightRequest="40" WidthRequest="40" VerticalOptions="Center" HorizontalOptions="Center"/>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Description}" FontSize="16" FontAttributes="Bold" TextColor="#333333" LineBreakMode="TailTruncation"/>
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="{Binding Frequency}" FontSize="12" TextColor="#EFAA27" FontAttributes="Bold"/>
+                                            <Label Text="•" TextColor="Gray" FontSize="12"/>
+                                            <Label Text="{Binding DueDate, StringFormat='{0:dd MMM}'}" FontSize="12" TextColor="Gray"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <Button Grid.Column="2" Text="✓" FontSize="20" FontAttributes="Bold" TextColor="White"
+                                            BackgroundColor="#4CAF50" CornerRadius="20" HeightRequest="40" WidthRequest="40"
+                                            Padding="0" VerticalOptions="Center" Clicked="OnQuickCompleteClicked" CommandParameter="{Binding .}">
+                                        <Button.Shadow>
+                                            <Shadow Brush="#4CAF50" Offset="0,2" Radius="5" Opacity="0.4"/>
+                                        </Button.Shadow>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid x:Name="CelebrationOverlay" IsVisible="False" BackgroundColor="#EEFFFFFF" HorizontalOptions="Fill" VerticalOptions="Fill">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <Image Source="penguin.gif" HeightRequest="250" WidthRequest="250" IsAnimationPlaying="True"/>
+                <Label Text="COMPLETED!" FontSize="30" FontAttributes="Bold" TextColor="#EFAA27" HorizontalTextAlignment="Center"/>
+                <Label Text="+10 Points" FontSize="20" TextColor="#4CAF50" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

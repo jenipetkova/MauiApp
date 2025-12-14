@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, *" Padding="20,10" RowSpacing="20">
+
+            <VerticalStackLayout Grid.Row="0" Spacing="10" Margin="0,20,0,10">
+                <Border StrokeShape="RoundRectangle 20" 
+                        StrokeThickness="0" 
+                        BackgroundColor="White" 
+                        HeightRequest="120" 
+                        WidthRequest="120" 
+                        HorizontalOptions="Center">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1"/>
+                    </Border.Shadow>
+                    <Image Source="goalflow2.png" Aspect="AspectFit" Margin="15"/>
+                </Border>
+
+                <Label Text="GoalFlow" 
+                       FontSize="28" 
+                       FontAttributes="Bold" 
+                       TextColor="#333333" 
+                       HorizontalOptions="Center"/>
+                <Label Text="Превърни целите в навици" 
+                       FontSize="14" 
+                       TextColor="Gray" 
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="15">
+
+                <Border Grid.Column="0" StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                        <Label Text="🏆" FontSize="24" HorizontalOptions="Center"/>
+                        <Label x:Name="AchievedPointsLabel" 
+                               Text="0 Точки" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="#EFAA27" 
+                               HorizontalOptions="Center"/>
+                        <Label Text="Общ Резултат" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" StrokeShape="RoundRectangle 15" StrokeThickness="0" BackgroundColor="White" Padding="15">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                        <Label Text="📊" FontSize="24" HorizontalOptions="Center"/>
+                        <Label x:Name="TotalGoalsLabel" 
+                               Text="0 / 0" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="#2196F3" 
+                               HorizontalOptions="Center"/>
+                        <Label Text="Изпълнени" FontSize="10" TextColor="Gray" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <VerticalStackLayout Grid.Row="2" Spacing="15" Padding="0,10,0,30">
+
+                <Button Text="Какво постигнах..."
+                        Clicked="OnClickAchivements"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="60"
+                        ImageSource="check.png">
+                    <Button.Shadow>
+                        <Shadow Brush="#4CAF50" Offset="0,4" Radius="8" Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+
+                <Button Text="Днес е хубав ден да..."
+                        Clicked="OnClickTodo"
+                        BackgroundColor="#EFAA27"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="60">
+                    <Button.Shadow>
+                        <Shadow Brush="#EFAA27" Offset="0,4" Radius="8" Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+
+                <Button Text="Моите цели"
+                        Clicked="OnClickMyGoals"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="60">
+                    <Button.Shadow>
+                        <Shadow Brush="#2196F3" Offset="0,4" Radius="8" Opacity="0.4"/>
+                    </Button.Shadow>
+                </Button>
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

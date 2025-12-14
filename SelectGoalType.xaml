@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.SelectGoalType"
+             Title="New Goal"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="#EFAA27" Padding="25,20,25,25">
+            <Label Text="Избери категория" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="Black"/>
+            <Label Text="Какъв тип цел искаш да си поставиш?" 
+                   FontSize="14" 
+                   TextColor="#333333" 
+                   Opacity="0.8"/>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" Padding="20">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="180, 180" ColumnSpacing="15" RowSpacing="15">
+
+                <Border Grid.Row="0" Grid.Column="0" 
+                        StrokeShape="RoundRectangle 15" 
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="fingoal3.png" HeightRequest="80" WidthRequest="80" Aspect="AspectFit"/>
+                        <Label Text="Финанси" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#4CAF50" FontSize="16"/>
+                        <Label Text="Спестявания, Инвестиции" HorizontalTextAlignment="Center" FontSize="10" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTypeSelected" CommandParameter="fingoal"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" 
+                        StrokeShape="RoundRectangle 15" 
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="edugoal3.png" HeightRequest="80" WidthRequest="80" Aspect="AspectFit"/>
+                        <Label Text="Обучение" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2196F3" FontSize="16"/>
+                        <Label Text="Курсове, Книги, Умения" HorizontalTextAlignment="Center" FontSize="10" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTypeSelected" CommandParameter="edugoal"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" 
+                        StrokeShape="RoundRectangle 15" 
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="healthgoal3.png" HeightRequest="80" WidthRequest="80" Aspect="AspectFit"/>
+                        <Label Text="Здраве" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#E91E63" FontSize="16"/>
+                        <Label Text="Спорт, Диета, Сън" HorizontalTextAlignment="Center" FontSize="10" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTypeSelected" CommandParameter="healthgoal"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" 
+                        StrokeShape="RoundRectangle 15" 
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="personalgoal3.png" HeightRequest="80" WidthRequest="80" Aspect="AspectFit"/>
+                        <Label Text="Лични" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#FF9800" FontSize="16"/>
+                        <Label Text="Хоби, Пътуване, Семейство" HorizontalTextAlignment="Center" FontSize="10" TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTypeSelected" CommandParameter="personalgoal"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>
